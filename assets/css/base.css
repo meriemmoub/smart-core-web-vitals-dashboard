@@ -1,0 +1,126 @@
+/* ============================================================
+   Smart Core Web Vitals Dashboard — base.css
+   Reset global + design tokens (variables CSS) + typographie.
+   Ce fichier ne contient AUCUNE règle spécifique à une page :
+   il pose les fondations réutilisables sur tout le site.
+   ============================================================ */
+
+/* ---- Design tokens ------------------------------------------------ */
+:root {
+  /* Couleurs — inspirées d'un moniteur de signes vitaux (ECG) :
+     fond encre profonde, ligne "phosphore" pour le tracé vital,
+     et le triptyque bon / à améliorer / mauvais de Core Web Vitals. */
+  --ink-950: #0a0e13;
+  --ink-900: #10151d;
+  --ink-800: #161c26;
+  --ink-700: #232b38;
+  --ink-600: #2f3a4a;
+
+  --paper: #e9edf2;
+  --muted: #7c8b9e;
+
+  --phosphor: #3ddc97;
+  --phosphor-dim: rgba(61, 220, 151, 0.18);
+  --amber: #f5a623;
+  --coral: #ff5d5d;
+
+  /* Typographie */
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+
+  /* Métrique */
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---- Reset --------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ink-950);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+input {
+  font: inherit;
+  color: inherit;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+/* Masque visuellement un élément tout en le gardant accessible
+   aux lecteurs d'écran (ex: label associé à un champ) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Focus clavier toujours visible (accessibilité) */
+:focus-visible {
+  outline: 2px solid var(--phosphor);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
